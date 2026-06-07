@@ -1,5 +1,15 @@
 network:
   version: 2
+  renderer: networkd
   ethernets:
     ens33:
-      dhcp4: true
+      addresses:
+        - 192.168.221.100/24
+      routes:
+        - to: default
+          via: 192.168.221.2
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 8.8.4.4
+
